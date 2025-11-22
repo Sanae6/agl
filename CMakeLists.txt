@@ -51,6 +51,7 @@ add_library(agl OBJECT
   include/effect/aglFxOfxLensFlare.h
 
   include/g3d/aglNW4FToNN.h
+  include/g3d/aglTextureDataInitializerG3D.h
 
   include/postfx/aglBloom.h
   include/postfx/aglDepthOfField.h
@@ -77,6 +78,8 @@ add_library(agl OBJECT
 
   src/driver/aglGraphicsDriverMgr.cpp
   src/driver/aglNVNMgr.cpp
+
+  src/g3d/aglTextureDataInitializerG3D.cpp
 
   src/utility/aglAtomicPtrArray.cpp
   src/utility/aglParameter.cpp

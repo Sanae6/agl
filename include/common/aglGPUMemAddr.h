@@ -34,5 +34,15 @@ private:
 };
 
 template <typename T>
-class GPUMemAddr : public GPUMemAddrBase {};
+class GPUMemAddr : public GPUMemAddrBase {
+public:
+    GPUMemAddr() : GPUMemAddrBase() {}
+    template<typename O>
+    GPUMemAddr(const GPUMemAddr<O>& other, int alignmentOffset)
+        : GPUMemAddrBase(other, alignmentOffset) {}
+    template<typename O>
+    GPUMemAddr(const GPUMemBlock<O>& memBlock, u64 offset) : GPUMemAddrBase(memBlock, offset) {}
+};
+
+typedef GPUMemAddr<void> GPUMemVoidAddr;
 }  // namespace agl

@@ -16,6 +16,10 @@ class MemoryPool;
 class MemoryPoolHeap;
 }  // namespace detail
 
+template <typename T>
+class GPUMemAddr;
+typedef GPUMemAddr<void> GPUMemVoidAddr;
+
 class GPUMemBlockBase {
 public:
     GPUMemBlockBase();
@@ -52,11 +56,15 @@ static_assert(sizeof(GPUMemBlockBase) == 0x38);
 template <typename T>
 class GPUMemBlockT : public GPUMemBlockBase {
 public:
+    GPUMemBlockT() : GPUMemBlockBase() {}
     ~GPUMemBlockT() override { ; }
 };
 
 // TODO
 template <typename T>
-class GPUMemBlock : public GPUMemBlockT<T> {};
+class GPUMemBlock : public GPUMemBlockT<T> {
+public:
+    GPUMemBlock() : GPUMemBlockT<T>() {}
+};
 
 }  // namespace agl

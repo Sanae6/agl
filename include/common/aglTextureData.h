@@ -1,10 +1,12 @@
 #pragma once
 
 #include <prim/seadSafeString.h>
+#include "common/aglGPUMemAddr.h"
 #include "detail/aglSurface.h"
 #include "driver/aglNVNtexture.h"
 
 namespace agl {
+typedef GPUMemAddr<void> GPUMemVoidAddr;
 
 class TextureData {
 public:
@@ -27,6 +29,10 @@ public:
 
     TextureData();
 
+    void initialize_(agl::TextureType type, agl::TextureFormat format, u32 width, u32 height,
+                     u32 depth, u32 mipMapLevels, agl::TextureAttribute attribute,
+                     agl::MultiSampleType multiSample, bool calcSizeAndAlignment);
+    void setImagePtr(agl::GPUMemVoidAddr, unsigned int);
     void setMipLevelNum_(s32, bool);
     u16 getMinSlice_() const;
     void getTextureFormatName() const;
@@ -39,6 +45,8 @@ public:
     void flushCPUCache() const;
     void setDebugLabel(const sead::SafeString& debug_label);
     void getDebugLabel() const;
+
+    const detail::Surface& getSurface() const { return mSurface; }
 
 private:
     void* _0;
